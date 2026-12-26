@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>正在前往茶理的小站…</title>
+  <link rel="canonical" href="https://chaly27yhy.github.io/chaly27-site/">
+  <meta http-equiv="refresh" content="0; url=https://chaly27yhy.github.io/chaly27-site/">
+  <style>
+    :root {
+      --paper: #fcf9f7;
+      --ink: #292b3b;
+      --muted: #675f6a;
+      --rose: #a14f68;
+      --rule: #e6dcde;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+      text-align: center;
+      line-height: 1.7;
+    }
+    main { width: min(100%, 28rem); }
+    h1 {
+      margin: 0 0 .5rem;
+      font: 700 clamp(1.5rem, 6vw, 2rem)/1.4 "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif;
+      letter-spacing: .04em;
+    }
+    p { margin: 0 0 1.5rem; color: var(--muted); }
+    a { color: var(--rose); text-underline-offset: .25em; }
+    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    .primary {
+      display: inline-block;
+      padding: .7rem 1.8rem;
+      border-radius: 2rem;
+      background: var(--rose);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .primary:hover { background: var(--ink); }
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .5rem 1.5rem;
+      margin-top: 1.75rem;
+      padding-top: .85rem;
+      border-top: 1px solid var(--rule);
+      font-size: .9375rem;
+    }
+    nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  </style>
+  <script>
+    location.replace("https://chaly27yhy.github.io/chaly27-site/" + location.hash);
+  </script>
+</head>
+<body>
+  <main>
+    <h1>我系茶理</h1>
+    <p>正在前往茶理的小站，如果没自动跳转，请点下面按钮～</p>
+    <a class="primary" href="https://chaly27yhy.github.io/chaly27-site/">进入茶理的小站</a>
+    <nav aria-label="其他项目入口">
+      <a href="https://chaly27yhy.github.io/nte-rag/">异环知识助手 2.0</a>
+      <a href="https://github.com/chaly27yhy/nte-auto-music">自动弹奏工具</a>
+    </nav>
+  </main>
+</body>
+</html>
