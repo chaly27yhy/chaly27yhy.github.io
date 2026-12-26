@@ -38,7 +38,7 @@
       font: 700 clamp(1.4rem, 5.5vw, 2rem)/1.45 "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif;
     }
     p { margin: .65rem 0 1.6rem; color: var(--muted); }
-    a {
+    .primary {
       display: inline-block;
       padding: .7rem 1.8rem;
       border-radius: 2rem;
@@ -47,8 +47,24 @@
       text-decoration: none;
       font-weight: 600;
     }
-    a:hover { background: var(--ink); }
-    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    .primary:hover { background: var(--ink); }
+    .primary:focus-visible, .more a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    .more {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .4rem 1.15rem;
+      font-size: .92rem;
+      color: var(--muted);
+    }
+    .more a {
+      color: var(--rose);
+      text-decoration: underline;
+      text-underline-offset: .22em;
+      text-decoration-color: #d3b2be;
+    }
+    .more a:hover { color: var(--ink); text-decoration-color: currentColor; }
   </style>
 </head>
 <body>
@@ -56,7 +72,11 @@
     <div class="code">404</div>
     <h1>这里好像没有页面呢</h1>
     <p>链接可能过期啦，回茶理的小站逛逛吧～</p>
-    <a href="https://chaly27yhy.github.io/chaly27-site/">回到茶理的小站</a>
+    <a class="primary" href="https://chaly27yhy.github.io/chaly27-site/">回到茶理的小站</a>
+    <nav class="more" aria-label="其他项目入口">
+      <a href="https://chaly27yhy.github.io/nte-rag/">《异环》知识助手主页</a>
+      <a href="https://github.com/chaly27yhy/nte-auto-music">《异环》自动弹奏工具</a>
+    </nav>
   </main>
 </body>
 </html>
