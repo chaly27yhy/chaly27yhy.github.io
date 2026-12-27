@@ -3,6 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf9f7">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("chaly27-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.dataset.theme = saved;
+        }
+        var dark = saved === "dark" || (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) {
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = "#0e1422";
+        }
+      } catch (e) {}
+    })();
+  </script>
   <meta name="robots" content="noindex">
   <title>404 · 找不到这页了｜茶理的小站</title>
   <style>
@@ -11,9 +27,41 @@
       --ink: #292b3b;
       --muted: #675f6a;
       --rose: #a14f68;
+      --accent: #a14f68;
+      --btn-fg: #fff;
+      --btn-hover: #292b3b;
+      --btn-hover-fg: #fff;
+      --underline: #d3b2be;
+      color-scheme: light;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
       color: var(--ink);
       background: var(--paper);
+    }
+    html[data-theme="dark"] {
+      --paper: #0e1422;
+      --ink: #f8fbff;
+      --muted: #9db2d3;
+      --rose: #ffacca;
+      --accent: #50e5c4;
+      --btn-fg: #0e1422;
+      --btn-hover: #ffacca;
+      --btn-hover-fg: #0e1422;
+      --underline: #80516a;
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        --paper: #0e1422;
+        --ink: #f8fbff;
+        --muted: #9db2d3;
+        --rose: #ffacca;
+        --accent: #50e5c4;
+        --btn-fg: #0e1422;
+        --btn-hover: #ffacca;
+        --btn-hover-fg: #0e1422;
+        --underline: #80516a;
+        color-scheme: dark;
+      }
     }
     * { box-sizing: border-box; }
     body {
@@ -42,13 +90,13 @@
       display: inline-block;
       padding: .7rem 1.8rem;
       border-radius: 2rem;
-      background: var(--rose);
-      color: #fff;
+      background: var(--accent);
+      color: var(--btn-fg);
       text-decoration: none;
       font-weight: 600;
     }
-    .primary:hover { background: var(--ink); }
-    .primary:focus-visible, .more a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    .primary:hover { background: var(--btn-hover); color: var(--btn-hover-fg); }
+    .primary:focus-visible, .more a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
     .more {
       margin-top: 1.35rem;
       display: flex;
@@ -62,7 +110,7 @@
       color: var(--rose);
       text-decoration: underline;
       text-underline-offset: .22em;
-      text-decoration-color: #d3b2be;
+      text-decoration-color: var(--underline);
     }
     .more a:hover { color: var(--ink); text-decoration-color: currentColor; }
   </style>

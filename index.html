@@ -3,6 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf9f7">
+  <script>
+    (function () {
+      var target = "https://chaly27yhy.github.io/chaly27-site/" + location.search + location.hash;
+      try {
+        var saved = localStorage.getItem("chaly27-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.dataset.theme = saved;
+        }
+        var dark = saved === "dark" || (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) {
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = "#0e1422";
+        }
+      } catch (e) {}
+      location.replace(target);
+    })();
+  </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=https://chaly27yhy.github.io/chaly27-site/">
+  </noscript>
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="PMMlFbvAPWDWZiGA_GoMoG26FuYX4aPkV0N0AsXeruM">
   <meta name="description" content="我系茶理 chaly27（以前常用 ID「茶茶」）。欢迎前往茶理的小站查看游戏展柜、追番片单、B 站录像，以及与 AI 一起做的《异环》离线知识助手和自动弹奏工具。">
@@ -16,17 +37,47 @@
   <title>正在前往茶理的小站…</title>
   <link rel="canonical" href="https://chaly27yhy.github.io/chaly27-site/">
   <link rel="sitemap" type="application/xml" href="sitemap.xml">
-  <meta http-equiv="refresh" content="0; url=https://chaly27yhy.github.io/chaly27-site/">
   <style>
     :root {
       --paper: #fcf9f7;
       --ink: #292b3b;
       --muted: #675f6a;
       --rose: #a14f68;
+      --accent: #a14f68;
+      --btn-fg: #fff;
+      --btn-hover: #292b3b;
+      --btn-hover-fg: #fff;
       --rule: #e6dcde;
+      color-scheme: light;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
       color: var(--ink);
       background: var(--paper);
+    }
+    html[data-theme="dark"] {
+      --paper: #0e1422;
+      --ink: #f8fbff;
+      --muted: #9db2d3;
+      --rose: #ffacca;
+      --accent: #50e5c4;
+      --btn-fg: #0e1422;
+      --btn-hover: #ffacca;
+      --btn-hover-fg: #0e1422;
+      --rule: #32415e;
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        --paper: #0e1422;
+        --ink: #f8fbff;
+        --muted: #9db2d3;
+        --rose: #ffacca;
+        --accent: #50e5c4;
+        --btn-fg: #0e1422;
+        --btn-hover: #ffacca;
+        --btn-hover-fg: #0e1422;
+        --rule: #32415e;
+        color-scheme: dark;
+      }
     }
     * { box-sizing: border-box; }
     body {
@@ -47,17 +98,17 @@
     }
     p { margin: 0 0 1.5rem; color: var(--muted); }
     a { color: var(--rose); text-underline-offset: .25em; }
-    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
     .primary {
       display: inline-block;
       padding: .7rem 1.8rem;
       border-radius: 2rem;
-      background: var(--rose);
-      color: #fff;
+      background: var(--accent);
+      color: var(--btn-fg);
       text-decoration: none;
       font-weight: 600;
     }
-    .primary:hover { background: var(--ink); }
+    .primary:hover { background: var(--btn-hover); color: var(--btn-hover-fg); }
     nav {
       display: flex;
       justify-content: center;
@@ -70,15 +121,20 @@
     }
     nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   </style>
-  <script>
-    location.replace("https://chaly27yhy.github.io/chaly27-site/" + location.hash);
-  </script>
 </head>
 <body>
   <main>
     <h1>我系茶理</h1>
     <p>正在前往茶理的小站，如果没自动跳转，请点下面按钮～</p>
-    <a class="primary" href="https://chaly27yhy.github.io/chaly27-site/">进入茶理的小站</a>
+    <a class="primary" id="enter-site" href="https://chaly27yhy.github.io/chaly27-site/">进入茶理的小站</a>
+    <noscript>
+      <nav aria-label="小站常用栏目">
+        <a href="https://chaly27yhy.github.io/chaly27-site/#showcase">游戏展柜</a>
+        <a href="https://chaly27yhy.github.io/chaly27-site/#workbench">AI 工作台</a>
+        <a href="https://chaly27yhy.github.io/chaly27-site/#interests">游戏与追番</a>
+        <a href="https://chaly27yhy.github.io/chaly27-site/#contact">联系我</a>
+      </nav>
+    </noscript>
     <nav aria-label="其他项目入口">
       <a href="https://chaly27yhy.github.io/nte-rag/">异环知识助手</a>
       <a href="https://github.com/chaly27yhy/nte-auto-music">自动弹奏工具</a>
@@ -87,5 +143,11 @@
       <a href="https://steamcommunity.com/id/chaly27/" rel="me noopener noreferrer">Steam</a>
     </nav>
   </main>
+  <script>
+    (function () {
+      var link = document.getElementById("enter-site");
+      if (link) link.href = "https://chaly27yhy.github.io/chaly27-site/" + location.search + location.hash;
+    })();
+  </script>
 </body>
 </html>
